@@ -645,6 +645,22 @@ img { max-width: 100%; display: block; }
 .source-inline-link:hover {
   color: var(--migra-blue);
 }
+.figure-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 1rem 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.figure-resource-links a {
+  color: var(--migra-blue-deep);
+  text-decoration: none;
+}
+.figure-resource-links a:hover {
+  color: var(--migra-blue);
+  text-decoration: underline;
+}
 .repo-band-note {
   margin-top: 10px;
   font-weight: 700;

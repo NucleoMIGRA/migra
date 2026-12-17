@@ -24,7 +24,7 @@ en/                 Versión en inglés, con la misma estructura
 assets/css/         Hoja de estilos
 assets/js/          Catálogo de figuras, renderizadores, lightbox y
                     selector de idioma
-assets/figures/     126 figuras publicadas, agrupadas por fuente
+assets/figures/     127 figuras publicadas, agrupadas por fuente
 assets/img/         Logo, imágenes y favicon
 CNAME               Dominio del sitio
 sitemap.xml         Mapa del sitio para buscadores

@@ -290,78 +290,101 @@ window.dataMigraFigureCatalog = {
     id: "ene",
     label: "ENE",
     title: "National Employment Survey (ENE)",
-    summary: "Labor-market integration, participation, and access to employment rights among migrant and Chilean populations.",
+    summary: "Labor-market, social-protection, population, economic-activity, and territorial indicators by nationality.",
     href: "sources/ene.html",
     groups: [
       {
         id: "panorama-laboral",
         label: "Labor-market overview",
         title: "Labor-market overview",
-        description: "The section opens with labor-force participation, employment, and formality to describe migrants' overall labor-market integration.",
-        caption: "Source: Authors' calculations using harmonized annual ENE data.",
+        description: "Participation, employment, formality, and the foreign-national share of national employment.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
         figures: [
-          { number: "1", src: "assets/figures/ene/figura_01_participacion_laboral_2012_2025.png", title: "Labor-force participation among migrant and Chilean populations", meta: "Annual labor-force participation rates for migrant and Chilean populations." },
-          { number: "2", src: "assets/figures/ene/figura_02_tasa_ocupacion_2012_2025.png", title: "Employment rate among migrant and Chilean populations", meta: "Employed people as a share of the population aged 15 and over." },
-          { number: "3", src: "assets/figures/ene/figura_03_ocupacion_formal_informal_2025.png", title: "Formal and informal employment, 2025", meta: "Comparison between migrant and Chilean populations in the latest available year." }
+          { id: "ene_01", number: "1", src: "assets/figures/ene/figura_01_participacion_laboral_2012_2025.png", title: "Labor-force participation by nationality", meta: "Annual labor-force share of the population aged 15 and over.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_01_participacion_laboral_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_02", number: "2", src: "assets/figures/ene/figura_02_tasa_ocupacion_2012_2025.png", title: "Employment rate by nationality", meta: "Annual employed share of the population aged 15 and over.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_02_tasa_ocupacion_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_03", number: "3", src: "assets/figures/ene/figura_03_ocupacion_formal_informal_2025.png", title: "Formal employment, 2025", meta: "Results for formal employment, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_03_ocupacion_formal_informal_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_18", number: "18", src: "assets/figures/ene/figura_18_participacion_extranjera_empleo_nacional_2012_2025.png", title: "Foreign-national share of national employment", meta: "Trend in foreign nationals as a share of national employment.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_18_participacion_extranjera_empleo_nacional_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
         ]
       },
       {
         id: "proteccion-social",
         label: "Social protection",
         title: "Social protection",
-        description: "Recent contribution and coverage indicators show access to employment protection and social security.",
-        caption: "Source: Authors' calculations using harmonized annual ENE data.",
+        description: "Social-security and employment-benefit coverage among employed dependent workers.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
         figures: [
-          { number: "4", src: "assets/figures/ene/figura_04_cotizacion_previsional_2025.png", title: "Pension contributions, 2025", meta: "Comparison between migrant and Chilean populations." },
-          { number: "5", src: "assets/figures/ene/figura_05_cotizacion_salud_2025.png", title: "Health insurance contributions, 2025", meta: "Comparison between migrant and Chilean populations in the latest available year." },
-          { number: "6", src: "assets/figures/ene/figura_06_seguro_desempleo_2025.png", title: "Unemployment insurance, 2025", meta: "Unemployment insurance coverage among employed people in the latest available year." }
+          { id: "ene_04", number: "4", src: "assets/figures/ene/figura_04_cotizacion_previsional_2025.png", title: "Pension contributions, 2025", meta: "Results for pension contributions, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_04_cotizacion_previsional_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_05", number: "5", src: "assets/figures/ene/figura_05_cotizacion_salud_2025.png", title: "Health contributions, 2025", meta: "Results for health contributions, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_05_cotizacion_salud_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_06", number: "6", src: "assets/figures/ene/figura_06_seguro_desempleo_2025.png", title: "Unemployment insurance, 2025", meta: "Results for unemployment insurance, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_06_seguro_desempleo_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_07", number: "7", src: "assets/figures/ene/figura_07_vacaciones_2025.png", title: "Paid vacation, 2025", meta: "Results for paid vacation, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_07_vacaciones_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_08", number: "8", src: "assets/figures/ene/figura_08_dias_pagados_enfermedad_2025.png", title: "Paid sick leave, 2025", meta: "Results for paid sick leave, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_08_dias_pagados_enfermedad_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_09", number: "9", src: "assets/figures/ene/figura_09_permiso_maternidad_paternidad_2025.png", title: "Maternity or paternity leave, 2025", meta: "Results for maternity or paternity leave, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_09_permiso_maternidad_paternidad_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_10", number: "10", src: "assets/figures/ene/figura_10_guarderia_2025.png", title: "Childcare provision, 2025", meta: "Results for childcare provision, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_10_guarderia_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
         ]
       },
       {
-        id: "conciliacion",
-        label: "Work-family balance",
-        title: "Work-family balance",
-        description: "Recent conditions regarding paid leave, sickness, maternity, and childcare among employed people.",
-        caption: "Source: Authors' calculations using harmonized annual ENE data.",
+        id: "poblacion",
+        label: "Population",
+        title: "Population",
+        description: "Trends, size, and age structure of the population by nationality.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
         figures: [
-          { number: "7", src: "assets/figures/ene/figura_07_vacaciones_2025.png", title: "Paid vacation, 2025", meta: "Access to paid vacation in the latest available year." },
-          { number: "8", src: "assets/figures/ene/figura_08_dias_pagados_enfermedad_2025.png", title: "Paid sick leave, 2025", meta: "Access to paid sick leave among employed people." },
-          { number: "9", src: "assets/figures/ene/figura_09_permiso_maternidad_2025.png", title: "Maternity leave, 2025", meta: "Employed women with a valid response." },
-          { number: "10", src: "assets/figures/ene/figura_10_guarderia_2025.png", title: "Childcare or nursery provision, 2025", meta: "Employed women with a valid response in the latest available year." }
+          { id: "ene_11", number: "11", src: "assets/figures/ene/figura_11_share_poblacion_extranjera_2012_2025.png", title: "Foreign-national share of the total population", meta: "Results for foreign-national share of the total population.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_11_share_poblacion_extranjera_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_12", number: "12", src: "assets/figures/ene/figura_12_stock_poblacion_2012_2025.png", title: "Estimated population by nationality", meta: "Results for estimated population by nationality.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_12_stock_poblacion_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_13", number: "13", src: "assets/figures/ene/figura_13_estructura_etaria_2012_2025.png", title: "Age structure by nationality, 2012 and 2025", meta: "Results for age structure by nationality, 2012 and 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_13_estructura_etaria_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
         ]
       },
       {
-        id: "perfil-ocupada",
-        label: "Profile of the employed population",
-        title: "Profile of the employed population",
-        description: "Overall composition of the migrant population, age structure, economic sector, and territorial presence in the survey.",
-        caption: "Source: Authors' calculations using harmonized annual ENE data.",
+        id: "actividad-economica",
+        label: "Economic activity",
+        title: "Economic activity",
+        description: "Distribution of foreign-national employment and foreign-national shares within CAENES activities.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
         figures: [
-          { number: "11", src: "assets/figures/ene/figura_11_share_poblacion_migrante_2012_2025.png", title: "Migrant share of the population", meta: "Trend in the migrant share of the total population." },
-          { number: "12", src: "assets/figures/ene/figura_12_stock_poblacion_2012_2025.png", title: "Estimated population stock", meta: "Long-term comparison of the estimated migrant and Chilean populations." },
-          { number: "13", src: "assets/figures/ene/figura_13_estructura_etaria_2012_2025.png", title: "Age structure, 2012 and 2025", meta: "Comparison of the first and last years." },
-          { number: "14", src: "assets/figures/ene/figura_14_sectores_economicos_migrantes_2025.png", title: "Employed migrants by broad economic sector, 2025", meta: "Distribution across primary, secondary, and tertiary sectors." },
-          { number: "15", src: "assets/figures/ene/figura_15_share_migrantes_region_2025.png", title: "Migrant share by region, 2025", meta: "Regional distribution in the latest available year, from north to south." },
-          { number: "16", src: "assets/figures/ene/figura_16_cambio_region_2012_2025.png", title: "Regional change, 2012-2025", meta: "Territorial comparison of change between 2012 and 2025." }
+          { id: "ene_14", number: "14", src: "assets/figures/ene/figura_14_distribucion_empleo_extranjero_actividad_2025.png", title: "Distribution of foreign-national employment by economic activity", meta: "Eight activities accounting for the largest shares of classified foreign-national employment.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_14_distribucion_empleo_extranjero_actividad_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_15", number: "15", src: "assets/figures/ene/figura_15_participacion_extranjera_actividad_2025.png", title: "Foreign-national share of employment within each economic activity", meta: "Eight publishable activities with the highest foreign-national employment shares.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_15_participacion_extranjera_actividad_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
+        ]
+      },
+      {
+        id: "territorio",
+        label: "Territorial indicators",
+        title: "Territorial indicators",
+        description: "Foreign-national presence in population and employment, and the regional distribution of foreign-national employment.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
+        figures: [
+          { id: "ene_16", number: "16", src: "assets/figures/ene/figura_16_share_poblacion_extranjera_region_2025.png", title: "Foreign-national share of the regional population, 2025", meta: "Results for foreign-national share of the regional population, 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_16_share_poblacion_extranjera_region_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_17", number: "17", src: "assets/figures/ene/figura_17_cambio_region_2012_2025.png", title: "Change in the regional foreign-national share, 2012-2025", meta: "Results for change in the regional foreign-national share, 2012-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_17_cambio_region_2012_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_19", number: "19", src: "assets/figures/ene/figura_19_participacion_extranjera_empleo_regional_2025.png", title: "Foreign-national share of regional employment, 2025", meta: "Foreign nationals as a share of employment in each region.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_19_participacion_extranjera_empleo_regional_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_20", number: "20", src: "assets/figures/ene/figura_20_distribucion_regional_empleo_extranjero_2025.png", title: "Regional distribution of foreign-national employment, 2025", meta: "Distribution of employed foreign nationals across Chilean regions.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_20_distribucion_regional_empleo_extranjero_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
         ]
       },
       {
         id: "evolucion-reciente",
         label: "Recent trends",
         title: "Recent trends",
-        description: "Finally, trends from 2018 to 2025 in formality, contributions, and comparable employment rights among migrant and Chilean populations.",
-        caption: "Source: Authors' calculations using harmonized annual ENE data.",
+        description: "Trends from 2018 to 2025 in formality, contributions, and comparable employment benefits.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
         figures: [
-          { number: "17", src: "assets/figures/ene/figura_17_ocupacion_formal_2018_2025.png", title: "Formal employment, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "18", src: "assets/figures/ene/figura_18_cotizacion_previsional_2018_2025.png", title: "Pension contributions, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "19", src: "assets/figures/ene/figura_19_cotizacion_salud_2018_2025.png", title: "Health insurance contributions, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "20", src: "assets/figures/ene/figura_20_seguro_desempleo_2018_2025.png", title: "Unemployment insurance, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "21", src: "assets/figures/ene/figura_21_vacaciones_2018_2025.png", title: "Paid vacation, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "22", src: "assets/figures/ene/figura_22_dias_pagados_enfermedad_2018_2025.png", title: "Paid sick leave, 2018-2025", meta: "Annual trend for migrant and Chilean populations." },
-          { number: "23", src: "assets/figures/ene/figura_23_permiso_maternidad_2018_2025.png", title: "Maternity leave, 2018-2025", meta: "Annual trend among employed women with a valid response." },
-          { number: "24", src: "assets/figures/ene/figura_24_guarderia_2018_2025.png", title: "Childcare or nursery provision, 2018-2025", meta: "Employed women with a valid response between 2018 and 2025." },
-          { number: "25", src: "assets/figures/ene/figura_25_brecha_indicadores_2025.png", title: "Indicator gaps in 2025", meta: "Summary of gaps between migrant and Chilean populations in the latest available year." },
-          { number: "26", src: "assets/figures/ene/figura_26_cambio_indicadores_2018_2025.png", title: "Change in indicators, 2018-2025", meta: "Summary of changes in key labor indicators between 2018 and 2025." }
+          { id: "ene_21", number: "21", src: "assets/figures/ene/figura_21_ocupacion_formal_2018_2025.png", title: "Formal employment, 2018-2025", meta: "Results for formal employment, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_21_ocupacion_formal_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_22", number: "22", src: "assets/figures/ene/figura_22_cotizacion_previsional_2018_2025.png", title: "Pension contributions, 2018-2025", meta: "Results for pension contributions, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_22_cotizacion_previsional_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_23", number: "23", src: "assets/figures/ene/figura_23_cotizacion_salud_2018_2025.png", title: "Health contributions, 2018-2025", meta: "Results for health contributions, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_23_cotizacion_salud_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_24", number: "24", src: "assets/figures/ene/figura_24_seguro_desempleo_2018_2025.png", title: "Unemployment insurance, 2018-2025", meta: "Results for unemployment insurance, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_24_seguro_desempleo_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_25", number: "25", src: "assets/figures/ene/figura_25_vacaciones_2018_2025.png", title: "Paid vacation, 2018-2025", meta: "Results for paid vacation, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_25_vacaciones_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_26", number: "26", src: "assets/figures/ene/figura_26_dias_pagados_enfermedad_2018_2025.png", title: "Paid sick leave, 2018-2025", meta: "Results for paid sick leave, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_26_dias_pagados_enfermedad_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_27", number: "27", src: "assets/figures/ene/figura_27_permiso_maternidad_paternidad_2018_2025.png", title: "Maternity or paternity leave, 2018-2025", meta: "Results for maternity or paternity leave, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_27_permiso_maternidad_paternidad_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_28", number: "28", src: "assets/figures/ene/figura_28_guarderia_2018_2025.png", title: "Childcare provision, 2018-2025", meta: "Results for childcare provision, 2018-2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_28_guarderia_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
+        ]
+      },
+      {
+        id: "brechas-cambios",
+        label: "Gaps and changes",
+        title: "Gaps and changes",
+        description: "Coverage gaps by nationality and descriptive changes between 2018 and 2025.",
+        caption: "Source: Authors' calculations using harmonized annual ENE microdata.",
+        figures: [
+          { id: "ene_29", number: "29", src: "assets/figures/ene/figura_29_brechas_proteccion_social_2025.png", title: "Social-protection gaps, 2025", meta: "Percentage-point difference between Chilean and foreign-national coverage.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_29_brechas_proteccion_social_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_30", number: "30", src: "assets/figures/ene/figura_30_cambio_indicadores_2018_2025.png", title: "Coverage changes by nationality, 2018-2025", meta: "Coverage by nationality in the first and last years.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_30_cambio_indicadores_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" },
+          { id: "ene_31", number: "31", src: "assets/figures/ene/figura_31_brechas_comparadas_2018_2025.png", title: "Social-protection gaps, 2018 and 2025", meta: "Change in signed coverage gaps between 2018 and 2025.", download: true, table: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/tables/ene/figura_31_brechas_comparadas_2018_2025.csv", code: "https://github.com/NucleoMIGRA/plataformaMIGRA/blob/main/code/ene.R" }
         ]
       }
     ]

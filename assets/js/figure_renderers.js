@@ -1,8 +1,8 @@
 (function () {
   const lang = document.documentElement.lang === "en" ? "en" : "es";
   const ui = lang === "en"
-    ? { figure: "Figure", goToSource: "Go to source" }
-    : { figure: "Figura", goToSource: "Ir a la fuente" };
+    ? { figure: "Figure", goToSource: "Go to source", downloadImage: "Download PNG", downloadTable: "Download CSV", viewCode: "View code" }
+    : { figure: "Figura", goToSource: "Ir a la fuente", downloadImage: "Descargar PNG", downloadTable: "Descargar CSV", viewCode: "Ver código" };
 
   function withPrefix(src, prefix) {
     return prefix && src.startsWith("assets/") ? `${prefix}${src}` : src;
@@ -19,10 +19,19 @@
       ? `<figcaption>${captionText}</figcaption>`
       : "";
     const cardClass = figure.cardClass ? ` ${figure.cardClass}` : "";
+    const cardId = figure.id ? ` id="${figure.id}"` : "";
+    const resourceLinks = [
+      figure.download ? `<a href="${src}" download>${ui.downloadImage}</a>` : "",
+      figure.table ? `<a href="${figure.table}" target="_blank" rel="noopener">${ui.downloadTable}</a>` : "",
+      figure.code ? `<a href="${figure.code}" target="_blank" rel="noopener">${ui.viewCode}</a>` : ""
+    ].filter(Boolean);
+    const resources = resourceLinks.length
+      ? `<div class="figure-resource-links">${resourceLinks.join("")}</div>`
+      : "";
 
     if (options.lightbox) {
       return `
-        <article class="figure-card${cardClass}">
+        <article class="figure-card${cardClass}"${cardId}>
           <header>
             ${headerEyebrow}
             <h3>${title}</h3>
@@ -31,17 +40,19 @@
           <button class="lightbox-trigger" type="button" data-image="${src}" data-alt="${source.label}: ${figure.title}" data-title="${source.label}. ${figure.title}">
             <img src="${src}" alt="${source.label}: ${figure.title}">
           </button>
+          ${resources}
         </article>
       `;
     }
 
     return `
-      <figure class="figure-card${cardClass}">
+      <figure class="figure-card${cardClass}"${cardId}>
         <header>
           <h3>${title}</h3>
           <p class="figure-meta">${figure.meta}</p>
         </header>
         <img src="${src}" alt="${source.label}: ${figure.title}">
+        ${resources}
         ${caption}
       </figure>
     `;
@@ -67,7 +78,7 @@
           const markup = renderFigureCard(figure, source, {
             assetPrefix: config.assetPrefix || "",
             showNumbers: true,
-            displayNumber: runningNumber,
+            displayNumber: figure.number || runningNumber,
             showCaptions: true,
             defaultCaption: group.caption,
             lightbox: false
@@ -114,7 +125,7 @@
             const markup = renderFigureCard(figure, source, {
               assetPrefix: config.assetPrefix || "",
               showNumbers: true,
-              displayNumber: runningNumber,
+              displayNumber: figure.number || runningNumber,
               showCaptions: false,
               showSourceEyebrow: true,
               lightbox: true
