@@ -1,8 +1,8 @@
 (function () {
   const lang = document.documentElement.lang === "en" ? "en" : "es";
   const ui = lang === "en"
-    ? { figure: "Figure", goToSource: "Go to source", downloadImage: "Download PNG", downloadTable: "Download CSV", viewCode: "View code" }
-    : { figure: "Figura", goToSource: "Ir a la fuente", downloadImage: "Descargar PNG", downloadTable: "Descargar CSV", viewCode: "Ver código" };
+    ? { figure: "Figure", goToSource: "Go to source", downloadImage: "Download PNG", downloadTable: "Download CSV", viewCode: "View code", source: "Source" }
+    : { figure: "Figura", goToSource: "Ir a la fuente", downloadImage: "Descargar PNG", downloadTable: "Descargar CSV", viewCode: "Ver código", source: "Fuente" };
 
   function withPrefix(src, prefix) {
     return prefix && src.startsWith("assets/") ? `${prefix}${src}` : src;
@@ -15,7 +15,7 @@
       : figure.title;
     const headerEyebrow = options.showSourceEyebrow ? `<span class="eyebrow">${source.label}</span>` : "";
     const captionText = figure.caption || options.defaultCaption || "";
-    const caption = options.showCaptions && captionText
+    const caption = options.showCaptions && captionText && !figure.download
       ? `<figcaption>${captionText}</figcaption>`
       : "";
     const cardClass = figure.cardClass ? ` ${figure.cardClass}` : "";
@@ -25,8 +25,12 @@
       figure.table ? `<a href="${figure.table}" target="_blank" rel="noopener">${ui.downloadTable}</a>` : "",
       figure.code ? `<a href="${figure.code}" target="_blank" rel="noopener">${ui.viewCode}</a>` : ""
     ].filter(Boolean);
+    const sourceText = captionText.replace(/^\s*(Fuente|Source)\s*:\s*/i, "");
     const resources = resourceLinks.length
-      ? `<div class="figure-resource-links">${resourceLinks.join("")}</div>`
+      ? `<div class="figure-resources">
+          <div class="figure-resource-links">${resourceLinks.join("")}</div>
+          ${sourceText ? `<p class="figure-resource-source"><strong>${ui.source}:</strong> ${sourceText}</p>` : ""}
+        </div>`
       : "";
 
     if (options.lightbox) {
@@ -127,6 +131,7 @@
               showNumbers: true,
               displayNumber: figure.number || runningNumber,
               showCaptions: false,
+              defaultCaption: group.caption,
               showSourceEyebrow: true,
               lightbox: true
             });

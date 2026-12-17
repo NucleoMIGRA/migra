@@ -661,6 +661,13 @@ img { max-width: 100%; display: block; }
   color: var(--migra-blue);
   text-decoration: underline;
 }
+.figure-resource-source {
+  margin: 0;
+  padding: 0.45rem 1rem 0.8rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
 .repo-band-note {
   margin-top: 10px;
   font-weight: 700;
